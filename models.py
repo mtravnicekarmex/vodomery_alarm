@@ -1,5 +1,5 @@
 from datetime import datetime
-from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship, foreign
 from sqlalchemy import String, ForeignKey, Text, Float, Boolean, BigInteger, Integer, DateTime, func, UniqueConstraint, \
     Index, text, CheckConstraint
 from geoalchemy2 import Geometry
@@ -116,7 +116,11 @@ class Vodomer_areal_Zarizeni(Base):
     # Relationships
 
     mereni: Mapped[List["Vodomer_areal_Mereni"]] = relationship("Vodomer_areal_Mereni", back_populates="zarizeni")
-    mereni_vse: Mapped[List["Mereni_vodomery"]] = relationship("Mereni_vodomery", back_populates="zarizeni")
+    mereni_vse: Mapped[List["Mereni_vodomery"]] = relationship(
+        "Mereni_vodomery",
+        primaryjoin="Vodomer_areal_Zarizeni.identifikace==foreign(Mereni_vodomery.identifikace)",
+        viewonly=True,
+    )
     # mereni_SCVK: Mapped[List["Vodomer_SCVK_Mereni_MS"]] = relationship("Vodomer_SCVK_Mereni_MS", back_populates="zarizeni")
 
     def __repr__(self) -> str:
@@ -183,6 +187,8 @@ class Vodomer_areal_Zarizeni_QGIS(Base):
 
 
 
+
+
 #   areálové + SČVK vodoměry měření monitoring na PG, připraveno na alerting
 class Mereni_vodomery(Base):
     __tablename__ = "Mereni_vodomery_vse"
@@ -225,25 +231,17 @@ class Mereni_vodomery(Base):
     # původní recid z MS (pro inkrementální sync)
     source_recid: Mapped[int] = mapped_column(index=True)
 
-
     identifikace: Mapped[str] = mapped_column(String(250), ForeignKey('qgis.vodoměry.identifikace', ondelete="RESTRICT", onupdate="CASCADE"), nullable=False)
     seriove_cislo: Mapped[str] = mapped_column(String(250), nullable=False)
-
     date: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
-
     objem: Mapped[float] = mapped_column(Float)
     delta: Mapped[float] = mapped_column(Float, nullable=True)
-
     interval_minutes: Mapped[int] = mapped_column(Integer, nullable=False)
-
     day_of_week: Mapped[int] = mapped_column(Integer, nullable=False)
     slot: Mapped[int] = mapped_column(Integer, nullable=False)
-
     nocni_odber: Mapped[bool] = mapped_column(Boolean, default=False)
     platne: Mapped[bool] = mapped_column(Boolean, default=True)
-
     zdroj: Mapped[str] = mapped_column(String(20), nullable=False)  # AREAL / SCVK
-
 
     # Relationship
     zarizeni: Mapped["Vodomer_areal_Zarizeni_QGIS"] = relationship("Vodomer_areal_Zarizeni_QGIS", back_populates="mereni")
@@ -257,7 +255,7 @@ class Mereni_vodomery(Base):
 
 
 class VodomeryProfilesAnomaly(Base):
-    __tablename__ = "vodomery_profiles_anomaly"
+    __tablename__ = "vodomery_anomaly_profiles"
     __table_args__ = (
         UniqueConstraint(
             "identifikace",
@@ -394,69 +392,32 @@ class VodomeryAnomalyEvent(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
 
-    identifikace: Mapped[str] = mapped_column(
-        String(250),
-        ForeignKey("qgis.vodoměry.identifikace", ondelete="CASCADE"),
-        nullable=False
-    )
+    identifikace: Mapped[str] = mapped_column(String(250), ForeignKey("qgis.vodoměry.identifikace", ondelete="CASCADE"), nullable=False)
 
-    event_type: Mapped[str] = mapped_column(
-        String(30),
-        nullable=False
-    )
+    event_type: Mapped[str] = mapped_column(String(30), nullable=False)
 
     # časový rozsah
-    start_time: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True),
-        nullable=False
-    )
+    start_time: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
 
-    end_time: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True),
-        nullable=True
-    )
+    end_time: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=True)
 
-    duration_minutes: Mapped[int] = mapped_column(
-        Integer,
-        nullable=False
-    )
+    duration_minutes: Mapped[int] = mapped_column(Integer, nullable=False)
 
     # agregace
     max_z_score: Mapped[float] = mapped_column(Float, nullable=False)
     avg_z_score: Mapped[float] = mapped_column(Float, nullable=False)
     total_deviation: Mapped[float] = mapped_column(Float, nullable=False)
 
-    severity: Mapped[str] = mapped_column(
-        String(20),
-        nullable=False
-    )
+    severity: Mapped[str] = mapped_column(String(20), nullable=False)
 
-    is_active: Mapped[bool] = mapped_column(
-        Boolean,
-        nullable=False,
-        server_default=text("true")
-    )
+    is_active: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=text("true"))
 
-    resolved: Mapped[bool] = mapped_column(
-        Boolean,
-        nullable=False,
-        server_default=text("false")
-    )
+    resolved: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=text("false"))
 
-    resolved_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True),
-        nullable=True
-    )
+    resolved_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=True)
 
     model_version: Mapped[int] = mapped_column(Integer, nullable=False)
 
-    created_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True),
-        server_default=text("now()"),
-        nullable=False
-    )
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=text("now()"), nullable=False)
 
-    last_score_time: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True),
-        nullable=False
-    )
+    last_score_time: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)

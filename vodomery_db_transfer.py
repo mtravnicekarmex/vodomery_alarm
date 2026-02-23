@@ -1,9 +1,13 @@
 from datetime import datetime
+from time import perf_counter
 from sqlalchemy import select, func
 from sqlalchemy.dialects.postgresql import insert
-
+from sqlalchemy.orm import Session
 from models import Mereni_vodomery, Vodomer_areal_Mereni, Vodomer_SCVK_Mereni
-from connect import SessionLocalMS, SessionLocalPG, engine_MS, engine_PG
+from connect import engine_MS, engine_PG
+
+engine = engine_PG()
+engine_ms = engine_MS()
 
 
 
@@ -20,8 +24,10 @@ def get_last_imported_recid(session, source_name):
 
 def fetch_from_ms_areal():
 
+    t0 = perf_counter()
     with Session(engine) as pg_session:
         last_recid = get_last_imported_recid(pg_session, "AREAL")
+    print(f"AREAL last_recid: {last_recid}")
 
     with Session(engine_ms) as ms_session:
 
@@ -30,8 +36,7 @@ def fetch_from_ms_areal():
             Vodomer_areal_Mereni.identifikace,
             Vodomer_areal_Mereni.seriove_cislo,
             Vodomer_areal_Mereni.date,
-            Vodomer_areal_Mereni.objem,
-            Vodomer_areal_Mereni.interval_minutes
+            Vodomer_areal_Mereni.objem
         )
 
         if last_recid is not None:
@@ -40,6 +45,7 @@ def fetch_from_ms_areal():
         q = q.order_by(Vodomer_areal_Mereni.recid)
 
         rows = ms_session.execute(q).all()
+        print(f"AREAL rows fetched: {len(rows)} in {perf_counter() - t0:.1f}s")
 
         result = []
 
@@ -50,7 +56,7 @@ def fetch_from_ms_areal():
                 "seriove_cislo": r.seriove_cislo,
                 "date": r.date,
                 "objem": r.objem,
-                "interval_minutes": r.interval_minutes,
+                "interval_minutes": 15,
             })
 
         return result
@@ -60,19 +66,20 @@ def fetch_from_ms_areal():
 def fetch_from_ms_scvk():
 
     # 1️⃣ zjistíme poslední importovaný recid pro SCVK
+    t0 = perf_counter()
     with Session(engine) as pg_session:
         last_recid = get_last_imported_recid(pg_session, "SCVK")
+    print(f"SCVK last_recid: {last_recid}")
 
-    # 2️⃣ načteme nová data z MS
-    with Session(engine_ms) as ms_session:
+    # 2️⃣ načteme nová data z PG (SCVK je v PG)
+    with Session(engine) as ms_session:
 
         q = select(
             Vodomer_SCVK_Mereni.recid,
             Vodomer_SCVK_Mereni.identifikace,
             Vodomer_SCVK_Mereni.seriove_cislo,
             Vodomer_SCVK_Mereni.date,
-            Vodomer_SCVK_Mereni.objem,
-            Vodomer_SCVK_Mereni.interval_minutes
+            Vodomer_SCVK_Mereni.objem
         )
 
         if last_recid is not None:
@@ -81,6 +88,7 @@ def fetch_from_ms_scvk():
         q = q.order_by(Vodomer_SCVK_Mereni.recid)
 
         rows = ms_session.execute(q).all()
+        print(f"SCVK rows fetched: {len(rows)} in {perf_counter() - t0:.1f}s")
 
         result = []
 
@@ -91,7 +99,7 @@ def fetch_from_ms_scvk():
                 "seriove_cislo": r.seriove_cislo,
                 "date": r.date,
                 "objem": r.objem,
-                "interval_minutes": r.interval_minutes,
+                "interval_minutes": 20,
             })
 
         return result
@@ -233,13 +241,38 @@ def import_measurements(session, source_name, ms_rows):
         return []
 
     stmt = insert(Mereni_vodomery).values(rows_to_insert)
+    # Avoid collisions when source data contains duplicate (identifikace, date, zdroj).
     stmt = stmt.on_conflict_do_nothing(
-        constraint="uq_source_recid_zdroj"
+        index_elements=["identifikace", "date", "zdroj"]
     )
 
     session.execute(stmt)
 
     return rows_to_insert
+
+
+def filter_new_rows(session, source_name, ms_rows):
+    if not ms_rows:
+        return []
+
+    recids = {r["recid"] for r in ms_rows}
+    if not recids:
+        return []
+
+    existing = (
+        session.execute(
+            select(Mereni_vodomery.source_recid)
+            .where(
+                Mereni_vodomery.zdroj == source_name,
+                Mereni_vodomery.source_recid.in_(recids),
+            )
+        )
+        .scalars()
+        .all()
+    )
+
+    existing_set = set(existing)
+    return [r for r in ms_rows if r["recid"] not in existing_set]
 
 
 
@@ -254,7 +287,13 @@ def run_import():
         with session.begin():
 
             rows_areal = fetch_from_ms_areal()
-            import_measurements(session, "AREAL", rows_areal)
+            inserted_areal = import_measurements(session, "AREAL", rows_areal)
+            print(f"AREAL inserted: {len(inserted_areal)}")
 
             rows_scvk = fetch_from_ms_scvk()
-            import_measurements(session, "SCVK", rows_scvk)
+            inserted_scvk = import_measurements(session, "SCVK", rows_scvk)
+            print(f"SCVK inserted: {len(inserted_scvk)}")
+
+
+if __name__ == "__main__":
+    run_import()
