@@ -5,9 +5,38 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="625bd9bc-4193-4f46-959b-c0223fadaf59" name="Changes" comment="start">
+      <change afterPath="$PROJECT_DIR$/core/module_registry.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/core/scheduler.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/moduly/meteo/meteo_sync.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/moduly/vodomery/SCVK/SCVK_data_z_dotazu.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/moduly/vodomery/SCVK/SCVK_to_database.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/moduly/vodomery/alerts/alert_policy.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/moduly/vodomery/alerts/channels/email.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/moduly/vodomery/alerts/realtime_dispatcher.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/moduly/vodomery/alerts/reports/daily_report.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/moduly/vodomery/db/query.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/moduly/vodomery/db/vodomery_db_vse.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/moduly/vodomery/events/event_engine.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/moduly/vodomery/events/long_leak.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/moduly/vodomery/events/night.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/moduly/vodomery/events/spike.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/moduly/vodomery/events/zero_flow.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/moduly/vodomery/module.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/moduly/vodomery/scoring/rebuilt_profiles.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/moduly/vodomery/scoring/score_measurements.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/moduly/vodomery/utils/anomaly_utils.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/moduly/vodomery/utils/meteo_sync.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/moduly/vodomery/utils/time_utils.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/moduly/web_search/models.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/moduly/web_search/web_search.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.env" beforeDir="false" afterPath="$PROJECT_DIR$/.env" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/vodomery_alarm.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/monitoring_platform.iml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/models.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/vodomery_db_transfer.py" beforeDir="false" afterPath="$PROJECT_DIR$/vodomery_db_transfer.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/connect.py" beforeDir="false" afterPath="$PROJECT_DIR$/core/db/connect.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/create_tables_from_models.py" beforeDir="false" afterPath="$PROJECT_DIR$/moduly/vodomery/db/create_tables_from_models.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/models.py" beforeDir="false" afterPath="$PROJECT_DIR$/moduly/vodomery/db/models.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/vodomery_db_transfer.py" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -15,7 +44,6 @@
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="12" />
     <option name="fileBasedEmbeddingIndicesEnabled" value="true" />
   </component>
   <component name="FileTemplateManagerImpl">
@@ -28,6 +56,18 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;mtravnicekarmex&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/mtravnicekarmex/vodomery_alarm.git&quot;,
+    &quot;accountId&quot;: &quot;5798b7a5-323b-468e-a08c-b8439703e2e9&quot;
+  }
+}</component>
   <component name="McpProjectServerCommands">
     <commands />
     <urls />
@@ -43,31 +83,56 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ASKED_MARK_IGNORED_FILES_AS_EXCLUDED": "true",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "Python.create_tables_from_models.executor": "Run",
-    "Python.vodomery_db_transfer.executor": "Coverage",
-    "RunOnceActivity.MCP Project settings loaded": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "ai.playground.ignore.import.keys.banner.in.settings": "true",
-    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "git-widget-placeholder": "master",
-    "junie.onboarding.icon.badge.shown": "true",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "to.speed.mode.migration.done": "true",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ASKED_MARK_IGNORED_FILES_AS_EXCLUDED&quot;: &quot;true&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;Python.SCVK_data_z_dotazu.executor&quot;: &quot;Run&quot;,
+    &quot;Python.create_tables_from_models.executor&quot;: &quot;Run&quot;,
+    &quot;Python.dopln_db.executor&quot;: &quot;Run&quot;,
+    &quot;Python.main.executor&quot;: &quot;Run&quot;,
+    &quot;Python.meteo_sync.executor&quot;: &quot;Run&quot;,
+    &quot;Python.monitoring_platform.executor&quot;: &quot;Run&quot;,
+    &quot;Python.vodomery_anomaly.executor&quot;: &quot;Run&quot;,
+    &quot;Python.vodomery_db_transfer.executor&quot;: &quot;Run&quot;,
+    &quot;Python.vodomery_db_vse.executor&quot;: &quot;Run&quot;,
+    &quot;Python.vodomery_prediction.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;ai.playground.ignore.import.keys.banner.in.settings&quot;: &quot;true&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/tra/Desktop/tra/Python/PycharmProjects/monitoring_platform&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;com.jetbrains.python.configuration.PyActiveSdkModuleConfigurable&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
+  <component name="RecapSpentCounter">
+    <option name="endsOfQuotaMs" value="1773493207568" />
+    <option name="spentUsd" value="0.1824174" />
+  </component>
+  <component name="RecapUselessUpdatesCounter">
+    <option name="suspendCountdown" value="0" />
+  </component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\tra\Desktop\tra\Python\PycharmProjects\vodomery_alarm\utils" />
+      <recent name="C:\Users\tra\Desktop\tra\Python\PycharmProjects\vodomery_alarm\db" />
+      <recent name="C:\Users\tra\Desktop\tra\Python\PycharmProjects\vodomery_alarm" />
+      <recent name="C:\Users\tra\Desktop\tra\Python\PycharmProjects\vodomery_alarm\events" />
+    </key>
+  </component>
   <component name="RunManager">
-    <configuration name="vodomery_db_transfer" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
+    <configuration name="monitoring_platform" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
       <module name="vodomery_alarm" />
       <option name="ENV_FILES" value="" />
       <option name="INTERPRETER_OPTIONS" value="" />
@@ -82,7 +147,7 @@
       <option name="ADD_SOURCE_ROOTS" value="true" />
       <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
       <option name="RUN_TOOL" value="" />
-      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/vodomery_db_transfer.py" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$" />
       <option name="PARAMETERS" value="" />
       <option name="SHOW_COMMAND_LINE" value="false" />
       <option name="EMULATE_TERMINAL" value="false" />
@@ -93,15 +158,15 @@
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="Python.vodomery_db_transfer" />
+        <item itemvalue="Python.monitoring_platform" />
       </list>
     </recent_temporary>
   </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-js-predefined-d6986cc7102b-9b0f141eb926-JavaScript-PY-253.30387.173" />
-        <option value="bundled-python-sdk-4762d8aabb82-6d6dccd035ac-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-253.30387.173" />
+        <option value="bundled-js-predefined-d6986cc7102b-9b0f141eb926-JavaScript-PY-253.31033.139" />
+        <option value="bundled-python-sdk-2653e85de345-6d6dccd035ac-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-253.31033.139" />
       </set>
     </attachedChunks>
   </component>
@@ -113,7 +178,19 @@
       <option name="presentableId" value="Default" />
       <updated>1771589363700</updated>
       <workItem from="1771589364851" duration="8366000" />
-      <workItem from="1771825597379" duration="2296000" />
+      <workItem from="1771825597379" duration="2410000" />
+      <workItem from="1771834344079" duration="18373000" />
+      <workItem from="1771855659938" duration="3442000" />
+      <workItem from="1771911748208" duration="5085000" />
+      <workItem from="1771917372568" duration="383000" />
+      <workItem from="1771917880827" duration="7446000" />
+      <workItem from="1771942025216" duration="1189000" />
+      <workItem from="1771999640049" duration="10170000" />
+      <workItem from="1772015551011" duration="2351000" />
+      <workItem from="1772018044086" duration="122000" />
+      <workItem from="1772018655501" duration="1990000" />
+      <workItem from="1772431106949" duration="4256000" />
+      <workItem from="1772461219502" duration="352000" />
     </task>
     <task id="LOCAL-00001" summary="start">
       <option name="closed" value="true" />
@@ -123,7 +200,15 @@
       <option name="project" value="LOCAL" />
       <updated>1771597816235</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="start">
+      <option name="closed" value="true" />
+      <created>1771829189492</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1771829189493</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -134,6 +219,15 @@
     <option name="LAST_COMMIT_MESSAGE" value="start" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
-    <SUITE FILE_PATH="coverage/vodomery_alarm$create_tables_from_models.coverage" NAME="create_tables_from_models Coverage Results" MODIFIED="1771595926317" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/vodomery_alarm$dopln_db.coverage" NAME="dopln_db Coverage Results" MODIFIED="1771836889318" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/monitoring_platform$main.coverage" NAME="main Coverage Results" MODIFIED="1772022495641" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/vodomery_alarm$vodomery_prediction.coverage" NAME="vodomery_prediction Coverage Results" MODIFIED="1771913370988" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/vodomery_alarm$vodomery_anomaly.coverage" NAME="vodomery_anomaly Coverage Results" MODIFIED="1771922749000" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/vodomery_alarm$create_tables_from_models.coverage" NAME="create_tables_from_models Coverage Results" MODIFIED="1771922511314" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/monitoring_platform$vodomery_db_vse.coverage" NAME="monitoring_platform Coverage Results" MODIFIED="1772018867702" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/monitoring_platform$SCVK_data_z_dotazu.coverage" NAME="SCVK_data_z_dotazu Coverage Results" MODIFIED="1772018873097" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/modules/vodomery/SCVK" />
+    <SUITE FILE_PATH="coverage/vodomery_alarm$meteo_sync.coverage" NAME="meteo_sync Coverage Results" MODIFIED="1771919141557" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/vodomery_alarm$vodomery_db_transfer.coverage" NAME="vodomery_db_transfer Coverage Results" MODIFIED="1771841585897" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/vodomery_alarm$vodomery_db_vse.coverage" NAME="vodomery_db_vse Coverage Results" MODIFIED="1771918703168" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
   </component>
 </project>
